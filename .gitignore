@@ -1,1 +1,6 @@
 /target
+
+!/inputs/00.*
+
+inputs/
+problems/

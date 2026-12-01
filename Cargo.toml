@@ -4,3 +4,22 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+lexical = { version = "7.0", default-features = false, features = [
+  "parse-integers",
+] }
+heapless = "0.9"
+seeeduino-xiao-rp2040 = { version = "0.6", features = [
+  "critical-section-impl",
+] }
+panic-probe = { version = "1", features = ["print-defmt"] }
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+defmt = "1.2"
+defmt_rp2040_usb = { git = "https://github.com/RunnersNum40/defmt_rp2040_usb.git" }
+
+[profile.release]
+opt-level = "s"
+codegen-units = 1
+lto = true
+debug = 2
+strip = false
